@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Portfolio | 209877- Nuraina Safiah binti Mohd Ehsan</title>
+    <style>
+        :root { 
+            --primary: #1b5e20; 
+            --primary-light: #4caf50;
+            --primary-accent: #e8f5e9;
+            --secondary: #263238; 
+            --bg: #f4f7f5; 
+            --surface: #ffffff; 
+            --text-main: #2c3e50;
+            --text-muted: #607d8b;
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body { 
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            margin: 0; 
+            padding: 0; 
+            line-height: 1.7; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Header Section */
+        header { 
+            background: linear-gradient(135deg, #0d3c11 0%, #1b5e20 50%, #2e7d32 100%); 
+            color: white; 
+            padding: 80px 20px; 
+            text-align: center; 
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 80%);
+            pointer-events: none;
+        }
+
+        header h1 { 
+            margin: 0; 
+            font-size: 2.8rem; 
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        header p { 
+            margin: 15px 0 0 0; 
+            font-size: 1.2rem; 
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sticky Glassmorphism Navigation Bar */
+        nav { 
+            background: rgba(38, 50, 56, 0.95); 
+            backdrop-filter: blur(10px);
+            padding: 0; 
+            text-align: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav a { 
+            color: rgba(255, 255, 255, 0.8); 
+            padding: 18px 22px;
+            text-decoration: none; 
+            font-weight: 600; 
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 -3px 0 var(--primary-light);
+        }
+
+        /* Content Layout Containers */
+        .container { 
+            max-width: 1100px; 
+            margin: 40px auto; 
+            padding: 0 25px; 
+        }
+
+        section { 
+            background: var(--surface); 
+            padding: 40px; 
+            margin-bottom: 40px; 
+            border-radius: var(--radius); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03); 
+            border: 1px solid rgba(0,0,0,0.015);
+            transition: var(--transition);
+        }
+
+        section:hover {
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        }
+
+        h2 { 
+            color: var(--primary); 
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            border-bottom: 2px solid var(--primary-accent); 
+            padding-bottom: 12px; 
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 0;
+            color: var(--secondary);
+        }
+
+        /* Profile Layout Grid split */
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1.2fr 1.8fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .profile-meta p {
+            margin: 12px 0;
+            font-size: 1.05rem;
+            border-bottom: 1px dashed #eef2f5;
+            padding-bottom: 8px;
+        }
+
+        .profile-meta strong {
+            color: var(--secondary);
+            display: inline-block;
+            width: 125px;
+        }
+
+        /* Responsive Dashboard Card Grid */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); 
+            gap: 30px; 
+            margin-top: 25px; 
+        }
+
+        .card { 
+            border: 1px solid #eef2f5; 
+            padding: 28px; 
+            border-radius: var(--radius); 
+            background: #ffffff; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .card:hover { 
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-color: rgba(76, 175, 80, 0.2);
+        }
+
+        /* Pill Badge Styling */
+        .badge { 
+            background: var(--primary-accent); 
+            color: var(--primary); 
+            padding: 6px 14px; 
+            border-radius: 50px; 
+            font-size: 0.8rem; 
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* Media Thumbnail Containers */
+        .thumbnail-container {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 18px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            position: relative;
+            background-color: #000;
+        }
+
+        .thumbnail-container img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: var(--transition);
+        }
+
+        /* Visual Play Button Hover Indicator Effect */
+        .thumbnail-container::after {
+            content: "▶";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(27, 94, 32, 0.9);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            padding-left: 3px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: var(--transition);
+            opacity: 0.85;
+        }
+
+        .thumbnail-container:hover::after {
+            background: #4caf50;
+            transform: translate(-50%, -50%) scale(1.1);
+            opacity: 1;
+        }
+
+        .thumbnail-container:hover img {
+            transform: scale(1.05);
+            opacity: 0.85;
+        }
+
+        /* Elegant Action Buttons */
+        a.btn { 
+            display: block; 
+            background: linear-gradient(135deg, var(--primary) 0%, #2e7d32 100%); 
+            color: white; 
+            padding: 12px 16px; 
+            text-decoration: none; 
+            border-radius: 10px; 
+            margin-top: 15px; 
+            font-size: 0.9rem; 
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            box-shadow: 0 4px 12px rgba(27, 94, 32, 0.2);
+            transition: var(--transition);
+        }
+
+        a.btn:hover { 
+            background: linear-gradient(135deg, #113f14 0%, var(--primary) 100%); 
+            box-shadow: 0 6px 18px rgba(27, 94, 32, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-repo {
+            background: linear-gradient(135deg, #37474f 0%, #212121 100%) !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+            margin-bottom: -4px;
+        }
+
+        .btn-repo:hover {
+            background: linear-gradient(135deg, #212121 0%, #000000 100%) !important;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25) !important;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            color: #455a64;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .profile-content { grid-template-columns: 1fr; gap: 20px; }
+            header { padding: 60px 15px; }
+            header h1 { font-size: 2rem; }
+            section { padding: 25px; }
+            nav a { padding: 14px 12px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>My Mobile Development Learning Journey</h1>
+        <p>Project 2 e-Portfolio Submission</p>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#profile">Profile</a>
+            <a href="#labs">Labs</a>
+            <a href="#projects">Projects</a>
+            <a href="#reflection">Reflection</a>
+            <a href="#tech">Skills</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- SECTION 1: PROFILE -->
+        <section id="profile">
+            <h2>1. Student Profile</h2>
+            <div class="profile-content">
+                <div class="profile-meta">
+                    <p><strong>Name:</strong> Nuraina Safiah binti Mohd Ehsan</p>
+                    <p><strong>Matric No:</strong> A209877</p>
+                    <p><strong>Programme:</strong> Bachelor of Software Engineering</p>
+                    <p><strong>Instructor:</strong> Dr. Nazatul</p>
+                </div>
+                <div>
+                    <span class="badge">SDG 4: Quality Education</span>
+                    <p style="margin-top:0; color: var(--text-main);"><strong>Core Mission Statement:</strong> Ensuring inclusive, equitable, and stable access to educational workspaces through smart mobile scheduling frameworks and interactive, cognitive quote-tracking microservices.</p>
+                    <h3 style="margin-bottom:10px;">Learning Goals</h3>
+                    <p style="color: var(--text-muted); margin:0;">To master native Android development using declarative interface layouts (Jetpack Compose), local persistence paradigms (Room DB), fluid asynchronous remote APIs (Retrofit clients), and unified ambient hardware integrations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: LAB SUBMISSIONS -->
+        <section id="labs">
+            <h2>2. Lab Submissions</h2>
+            <div class="grid">
+                
+                <!-- Lab 1 -->
+                <div class="card">
+                    <div>
+                        <span class="badge">Lab 01</span>
+                        <h3>UI Layouts</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Basic architectural UI layouts and styling component patterns in native Android structures.</p>
+                    </div>
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/X_FS3xSXZLM/hqdefault.jpg" alt="Lab 1 YouTube Thumbnail">
+                    </div>
+                    <div>
+                        <p style="font-size: 0.9rem; margin-bottom:0;"><strong>Reflection:</strong> Gained confidence managing complex native interface parameters, layout bounds, and structural margins.</p>
+                        <a href="https://www.youtube.com/watch?v=X_FS3xSXZLM" class="btn" target="_blank">▶️ Watch Lab 1 Video</a>
+                    </div>
+                </div>
+
+                <!-- Lab 2 -->
+                <div class="card">
+                    <div>
+                        <span class="badge">Lab 02</span>
+                        <h3>User Interaction</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Interpreting button actions to programmatically update local active state text mutations.</p>
+                    </div>
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/sJVoyCOwiBM/hqdefault.jpg" alt="Lab 2 YouTube Thumbnail">
+                    </div>
+                    <div>
+                        <p style="font-size: 0.9rem; margin-bottom:0;"><strong>Reflection:</strong> Learned how explicit interactive input captures state parameters to refresh view logic dynamically.</p>
+                        <a href="https://www.youtube.com/watch?v=sJVoyCOwiBM" class="btn" target="_blank">▶️ Watch Lab 2 Video</a>
+                    </div>
+                </div>
+
+                <!-- Lab 3 -->
+                <div class="card">
+                    <div>
+                        <span class="badge">Lab 03</span>
+                        <h3>Material Design</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Implementing theme engines, global dynamic palettes, and explicit Material 3 containers.</p>
+                    </div>
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/ta-tTfp4vqM/hqdefault.jpg" alt="Lab 3 YouTube Thumbnail">
+                    </div>
+                    <div>
+                        <p style="font-size: 0.9rem; margin-bottom:0;"><strong>Reflection:</strong> Configured clean graphic typography tokens, elevation systems, and predictable element surface accents.</p>
+                        <a href="https://www.youtube.com/watch?v=ta-tTfp4vqM" class="btn" target="_blank">▶️ Watch Lab 3 Video</a>
+                    </div>
+                </div>
+
+                <!-- Lab 4 -->
+                <div class="card">
+                    <div>
+                        <span class="badge">Lab 04</span>
+                        <h3>App Navigation</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Wiring navigation graph links across distinct content destinations from a central route map.</p>
+                    </div>
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/hRu0mIhLCQs/hqdefault.jpg" alt="Lab 4 YouTube Thumbnail">
+                    </div>
+                    <div>
+                        <p style="font-size: 0.9rem; margin-bottom:0;"><strong>Reflection:</strong> Mastered maintaining robust backstack state hierarchies while passing arguments over safe arguments route links.</p>
+                        <a href="https://www.youtube.com/watch?v=hRu0mIhLCQs" class="btn" target="_blank">▶️ Watch Lab 4 Video</a>
+                    </div>
+                </div>
+
+                <!-- Lab 5 -->
+                <div class="card">
+                    <div>
+                        <span class="badge">Lab 05</span>
+                        <h3>Room Data Persistence</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Configuring localized relational DAOs and clean asynchronous SQLite schemas for caching.</p>
+                    </div>
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/xyWgAn30iIA/hqdefault.jpg" alt="Lab 5 YouTube Thumbnail">
+                    </div>
+                    <div>
+                        <p style="font-size: 0.9rem; margin-bottom:0;"><strong>Reflection:</strong> Tied reactive asynchronous query structures straight to UI fields to output fluid database synchronization.</p>
+                        <a href="https://www.youtube.com/watch?v=xyWgAn30iIA" class="btn" target="_blank">▶️ Watch Lab 5 Video</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: PROJECT SUBMISSIONS -->
+        <section id="projects">
+            <h2>3. Project Submissions</h2>
+            <div class="grid">
+                
+                <!-- Project 1 -->
+                <div class="card">
+                    <div>
+                        <span class="badge" style="background:#cfd8dc; color:#37474f;">Phase 1 Core</span>
+                        <h3>Project 1: EduMate Dashboard Core</h3>
+                        <p style="margin: 10px 0;"><strong>Problem Statement:</strong> Students struggle to maintain study consistency and structure their time effectively without dynamic progress metrics.</p>
+                        <p style="color: var(--text-muted); font-size:0.9rem;"><strong>Lessons Learned:</strong> Managing multi-layered composable view hierarchies demands disciplined architectural variable hoisting protocols.</p>
+                    </div>
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/XAVG8JLei4I/hqdefault.jpg" alt="Project 1 YouTube Thumbnail">
+                    </div>
+                    <div>
+                        <a href="https://github.com/fiaehsan/A209877_NurainaSafiah_DrNazatul_Project1" class="btn btn-repo" target="_blank">📁 Project 1 Repository</a>
+                        <a href="https://www.youtube.com/watch?v=XAVG8JLei4I" class="btn" target="_blank">▶️ Watch VSR Demonstration</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card">
+                    <div>
+                        <span class="badge">Phase 2 Extended</span>
+                        <h3>Project 2: Extended Feature App Architecture</h3>
+                        <p style="margin: 10px 0;"><strong>Problem Statement:</strong> Expanding task managers to support dynamic network fetching, contextual hardware light feedback, and unified real-time data sync channels.</p>
+                        <p style="color: var(--text-muted); font-size:0.9rem;"><strong>Lessons Learned:</strong> Managing asynchronous API network boundaries alongside thread execution pools prevents interface runtime freeze frames.</p>
+                    </div>
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/T8B2TQk4M4I/hqdefault.jpg" alt="Project 2 YouTube Thumbnail">
+                    </div>
+                    <div>
+                        <a href="https://github.com/fiaehsan/A209877_NurainaSafiah_DrNazatul_Project2/tree/main" class="btn btn-repo" target="_blank">📁 Project 2 Repository</a>
+                        <a href="https://youtu.be/T8B2TQk4M4I" class="btn" target="_blank">▶️ Watch Final VSR Video</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4: REFLECTION -->
+        <section id="reflection">
+            <h2>4. Reflection & Learning Journey</h2>
+            <p>Moving from basic static layouts in Lab 1 to building full architectural tracking structures by Project 2 represented an incredible growth journey. The biggest engineering hurdle was handling the <code>MainViewModel</code> constructor instantiation rules alongside live asynchronous tasks—like managing continuous data streams from Room or web service loops via Retrofit.</p>
+            <p>Integrating SDG Goal 4 keeps development user-focused, turning a standard app into an asset designed to lower learning barriers for students everywhere.</p>
+        </section>
+
+        <!-- SECTION 5: SKILLS -->
+        <section id="tech">
+            <h2>5. Confident Skills & Tech Stack</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                <span class="badge" style="margin:0;">Kotlin</span>
+                <span class="badge" style="margin:0;">Jetpack Compose UI</span>
+                <span class="badge" style="margin:0;">Room Database</span>
+                <span class="badge" style="margin:0;">Retrofit API Clients</span>
+                <span class="badge" style="margin:0;">Android Sensor Framework</span>
+                <span class="badge" style="margin:0;">Git & GitHub Pipelines</span>
+            </div>
+        </section>
+
+        <!-- SECTION 6: REFERENCES -->
+        <section id="resources">
+            <h2>6. Resources & References</h2>
+            <ul>
+                <li><strong>ZenQuotes Web service API:</strong> Endpoint routing engine for remote text fetching channels.</li>
+                <li><strong>Google Jetpack Developer Guides:</strong> Core documentation benchmarks for Architecture Components.</li>
+                <li><strong>AI Assistant Acknowledgement:</strong> Used for code troubleshooting, debugging runtime dependencies, and formatting the portfolio layout.</li>
+            </ul>
+        </section>
+
+    </div>
+
+</body>
+</html>
